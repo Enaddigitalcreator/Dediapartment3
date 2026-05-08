@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Review & Follow Us</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;900&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --orange:     #FF8C00;
+      --orange-mid: #FFA533;
+      --orange-lt:  #FFB347;
+      --white:      #ffffff;
+      --dark:       #1a1a1a;
+    }
+
+    html, body {
+      min-height: 100%;
+      font-family: 'Nunito', sans-serif;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px 16px;
+      background: #fdf6ee;
+      background-image:
+        radial-gradient(ellipse at 15% 15%, #ffe9c0 0%, transparent 55%),
+        radial-gradient(ellipse at 85% 85%, #ffd08a 0%, transparent 55%);
+    }
+
+    /* ── WRAPPER ── */
+    .card-wrap {
+      width: 100%;
+      max-width: 420px;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow:
+        0 10px 48px rgba(255,140,0,0.20),
+        0 2px 12px rgba(0,0,0,0.09);
+      animation: rise 0.65s cubic-bezier(.23,1,.32,1) both;
+    }
+
+    @keyframes rise {
+      from { opacity:0; transform:translateY(36px) scale(.97); }
+      to   { opacity:1; transform:translateY(0) scale(1); }
+    }
+
+    /* ── HEADER ── */
+    .card-header {
+      background: var(--dark);
+      padding: 22px 24px 18px;
+      text-align: center;
+    }
+
+    .business-name {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(1.25rem, 5.5vw, 1.6rem);
+      font-weight: 900;
+      color: var(--white);
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .business-name span { color: var(--orange); }
+
+    .business-tagline {
+      margin-top: 5px;
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.4);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    /* ── WHITE MID ── */
+    .card-mid {
+      background: var(--white);
+      padding: 28px 24px 10px;
+      text-align: center;
+    }
+
+    .stars {
+      display: flex;
+      justify-content: center;
+      gap: 5px;
+      margin-bottom: 14px;
+    }
+
+    .star {
+      font-size: clamp(28px, 8vw, 38px);
+      animation: popStar 0.45s cubic-bezier(.23,1,.32,1) both;
+      display: inline-block;
+    }
+    .star:nth-child(1){animation-delay:.08s}
+    .star:nth-child(2){animation-delay:.16s}
+    .star:nth-child(3){animation-delay:.24s}
+    .star:nth-child(4){animation-delay:.32s}
+    .star:nth-child(5){animation-delay:.40s}
+
+    @keyframes popStar {
+      from { opacity:0; transform:scale(0.2) rotate(-25deg); }
+      to   { opacity:1; transform:scale(1) rotate(0); }
+    }
+
+    .mid-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(.95rem, 4.2vw, 1.1rem);
+      font-weight: 700;
+      color: var(--dark);
+      line-height: 1.45;
+    }
+
+    .mid-title span { color: var(--orange); }
+
+    /* ── WAVE ── */
+    .wave-svg {
+      display: block;
+      width: 100%;
+      height: 36px;
+      background: var(--white);
+      margin-bottom: -2px;
+    }
+
+    /* ── ORANGE BOTTOM ── */
+    .card-bottom {
+      background: linear-gradient(145deg, #FF8C00 0%, #FFA533 55%, #FFB347 100%);
+      padding: 6px 20px 26px;
+    }
+
+    .tap-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .tap-icon {
+      font-size: 24px;
+      animation: pulse 2.2s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes pulse {
+      0%,100%{ transform:scale(1); }
+      50%    { transform:scale(1.2); }
+    }
+
+    .tap-text {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(.75rem, 3.4vw, .88rem);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.35;
+    }
+
+    /* ── 2 × 2 BUTTONS GRID ── */
+    .buttons-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .btn-platform {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 18px 10px 15px;
+      border-radius: 18px;
+      text-decoration: none;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: clamp(.72rem, 3.2vw, .86rem);
+      color: #fff;
+      transition: transform .18s ease, box-shadow .18s ease;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.20);
+      text-align: center;
+      line-height: 1.2;
+      min-height: 90px;
+    }
+
+    .btn-platform:hover {
+      transform: translateY(-4px) scale(1.04);
+      box-shadow: 0 8px 28px rgba(0,0,0,0.28);
+    }
+
+    .btn-platform:active { transform: scale(0.96); }
+
+    .btn-icon {
+      width: 34px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .btn-icon svg { width:100%; height:100%; }
+
+    /* Platform colours */
+    .btn-google    { background: #fff; color: #3c3c3c; }
+    .btn-instagram { background: linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045); }
+    .btn-airbnb    { background: #FF5A5F; }
+    .btn-booking   { background: #003580; }
+
+    /* ── FOOTER ── */
+    .card-footer {
+      background: #111;
+      padding: 20px 24px 22px;
+      text-align: center;
+    }
+
+    .footer-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.32);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      text-decoration: none;
+      color: var(--white);
+      font-size: clamp(.82rem, 3.6vw, .95rem);
+      font-weight: 600;
+      padding: 8px 0;
+      transition: color .15s;
+    }
+
+    .contact-item:hover { color: var(--orange); }
+
+    .contact-icon { font-size: 1rem; flex-shrink: 0; }
+
+    .hr {
+      border: none;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      margin: 0 20px;
+    }
+
+    /* ── MOBILE FINE-TUNE ── */
+    @media (max-width: 360px) {
+      .buttons-grid { gap: 9px; }
+      .btn-platform { padding: 14px 8px 12px; min-height: 80px; }
+      .btn-icon { width: 28px; height: 28px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="card-wrap">
+
+  <!-- HEADER -->
+  <header class="card-header">
+    <div class="business-name">DEDI <span>APARTMENTS 3</span></div>
+    <div class="business-tagline">Shkodër, Shqipëri</div>
+  </header>
+
+  <!-- STARS + TITLE -->
+  <div class="card-mid">
+    <div class="stars">
+      <span class="star">⭐</span>
+      <span class="star">⭐</span>
+      <span class="star">⭐</span>
+      <span class="star">⭐</span>
+      <span class="star">⭐</span>
+    </div>
+    <p class="mid-title">Review  &amp; Follow Us!</p>
+  </div>
+
+  <!-- WAVE -->
+  <svg class="wave-svg" viewBox="0 0 420 36" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,0 C90,36 300,0 420,26 L420,0 Z" fill="#FF8C00"/>
+  </svg>
+
+  <!-- BUTTONS -->
+  <div class="card-bottom">
+    <div class="tap-row">
+    </div>
+    <div class="buttons-grid">
+
+      <!-- Row 1: Google + Instagram -->
+      <a href="https://g.page/r/CbTXPGws-G22EAE/review" target="_blank" rel="noopener" class="btn-platform btn-google">
+        <span class="btn-icon">
+          <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#4285F4" d="M45.5 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h12.1c-.5 2.8-2.1 5.2-4.5 6.8v5.6h7.3c4.3-3.9 6.6-9.7 6.6-16.1z"/>
+            <path fill="#34A853" d="M24 46c6.1 0 11.2-2 14.9-5.4l-7.3-5.6c-2 1.4-4.6 2.2-7.6 2.2-5.8 0-10.8-3.9-12.5-9.2H4v5.8C7.7 41.8 15.3 46 24 46z"/>
+            <path fill="#FBBC05" d="M11.5 28c-.5-1.4-.7-2.9-.7-4.5s.3-3.1.7-4.5V13.2H4C2.4 16.4 1.5 20.1 1.5 24s.9 7.6 2.5 10.8l7.5-6.8z"/>
+            <path fill="#EA4335" d="M24 10.3c3.3 0 6.2 1.1 8.5 3.3l6.4-6.4C34.9 3.7 29.8 1.5 24 1.5 15.3 1.5 7.7 5.7 4 13.2l7.5 5.8C13.2 14.2 18.2 10.3 24 10.3z"/>
+          </svg>
+        </span>
+        Google Review
+      </a>
+
+      <a href="https://www.instagram.com/dedi_apartament_1?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener" class="btn-platform btn-instagram">
+        <span class="btn-icon">
+          <svg viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+        </span>
+        Instagram
+      </a>
+
+      <!-- Row 2: Airbnb + Booking -->
+      
+
+      <a href="https://www.booking.com/hotel/al/niko-apartment-shkoder.html#tab-reviews" target="_blank" rel="noopener" class="btn-platform btn-booking">
+        <span class="btn-icon">
+          <svg viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3.6 0A3.6 3.6 0 000 3.6v16.8A3.6 3.6 0 003.6 24h16.8a3.6 3.6 0 003.6-3.6V3.6A3.6 3.6 0 0020.4 0H3.6zm3.14 4.87h2.5c1.75 0 2.94.17 3.55.52.62.35.93.96.93 1.84 0 .57-.14 1.04-.43 1.4-.28.36-.68.6-1.18.7v.07c.67.13 1.15.4 1.45.8.3.4.44.92.44 1.55 0 .92-.32 1.63-.97 2.13-.65.5-1.55.75-2.71.75H6.74V4.87zm2.3 1.73v2.3h.63c.56 0 .98-.1 1.27-.3.28-.2.42-.51.42-.93 0-.72-.53-1.07-1.58-1.07h-.74zm0 4v2.68h.82c.62 0 1.08-.12 1.37-.37.3-.25.44-.63.44-1.13 0-.8-.6-1.18-1.82-1.18h-.81zm6.35-4v8.98h-2.3V6.6h2.3z"/>
+          </svg>
+        </span>
+        Booking.com
+      </a>
+
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="card-footer">
+    <div class="footer-title">Contact Us!</div>
+    <div class="contact-list">
+      <a href="tel:+355684793921" class="contact-item">
+        <span class="contact-icon">📞</span>
+        <span>+355684793921</span>
+      </a>
+      <hr class="hr"/>
+      <a href="tel:+355684793921" class="contact-item">
+      <hr class="hr"/>
+    </div>
+  </footer>
+
+</div>
+
+</body>
+</html>
